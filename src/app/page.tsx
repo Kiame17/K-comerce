@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Headphones, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { getStoreProducts } from "@/features/products/queries";
 import { formatAoa } from "@/lib/format";
@@ -18,11 +19,11 @@ export default async function HomePage() {
           <span className="text-lg font-semibold tracking-tight">K<span className="text-blue-400">-</span>Commerce</span>
         </a>
         <nav className="hidden items-center gap-8 text-sm text-slate-400 md:flex">
-          <a className="transition hover:text-white" href="#catalogo">Produtos</a>
+          <a className="transition hover:text-white" href="/products">Produtos</a>
           <a className="transition hover:text-white" href="#vantagens">Vantagens</a>
           <a className="transition hover:text-white" href="#sobre">Sobre nós</a>
         </nav>
-        <a href="#catalogo" className="rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2.5 text-sm font-medium text-blue-200 transition hover:bg-blue-500/20">
+        <a href="/products" className="rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2.5 text-sm font-medium text-blue-200 transition hover:bg-blue-500/20">
           Explorar loja <ArrowUpRight className="ml-1 inline size-4" />
         </a>
       </header>
@@ -39,7 +40,7 @@ export default async function HomePage() {
             Os produtos que procuras, numa experiência simples, moderna e feita para acompanhar o teu ritmo.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a href="#catalogo" className="rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold shadow-[0_8px_35px_rgba(37,99,235,.35)] transition hover:-translate-y-0.5 hover:bg-blue-500">
+            <a href="/products" className="rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold shadow-[0_8px_35px_rgba(37,99,235,.35)] transition hover:-translate-y-0.5 hover:bg-blue-500">
               Explorar produtos <ArrowRight className="ml-2 inline size-4" />
             </a>
             <a href="#sobre" className="rounded-full border border-white/10 px-6 py-3.5 text-sm font-medium text-slate-300 transition hover:border-white/25 hover:text-white">
@@ -90,7 +91,7 @@ export default async function HomePage() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {demoProducts.map((product) => (
-            <article key={product.id} className="glass group overflow-hidden rounded-2xl">
+            <Link href={`/products/${product.slug}`} key={product.id} className="glass group overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-blue-400/30">
               <div className={`relative grid aspect-[1.15] place-items-center overflow-hidden bg-gradient-to-br ${product.visual}`}>
                 <div className="absolute size-36 rounded-full border border-white/10 transition duration-500 group-hover:scale-110" />
                 <div className="relative grid size-24 place-items-center rounded-[1.7rem] border border-white/20 bg-white/[0.08] text-3xl font-bold text-white/80 shadow-2xl backdrop-blur-xl transition duration-500 group-hover:-translate-y-1">
@@ -107,7 +108,7 @@ export default async function HomePage() {
                   {product.previousPriceAoa && <span className="text-xs text-slate-500 line-through">{formatAoa(product.previousPriceAoa)}</span>}
                 </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
         <p className="mt-5 text-center text-xs text-slate-500">Produtos e preços ilustrativos. Ainda não estão disponíveis para compra.</p>
