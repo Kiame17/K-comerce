@@ -66,6 +66,10 @@ A página inicial consulta os produtos activos no PostgreSQL quando `DATABASE_UR
 
 O seed é idempotente: pode ser executado novamente sem duplicar categorias, slugs ou SKUs existentes. Para actualizar os dados de demonstração, altera o ficheiro `src/db/seed.ts` e actualiza os registos manualmente.
 
+## Carrinho de compras
+
+O carrinho é gerido por React Context e persistido no `localStorage` do navegador. Permite adicionar produtos, ajustar quantidades até ao stock indicado, remover artigos e consultar o subtotal em AOA. O checkout permanece desactivado nesta fase. Antes de aceitar encomendas reais, o servidor deverá validar novamente preços e disponibilidade de stock; os valores guardados no navegador nunca devem ser considerados fonte de verdade para uma compra.
+
 ## Moeda
 
 A moeda principal é o **AOA (Kwanza angolano)**. Os valores monetários são armazenados em números inteiros (Kz), evitando erros de arredondamento de ponto flutuante.
