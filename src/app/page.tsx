@@ -1,0 +1,108 @@
+import { ArrowRight, ArrowUpRight, Headphones, ShieldCheck, Sparkles, Truck } from "lucide-react";
+
+const highlights = [
+  { icon: Truck, title: "Entrega conveniente", detail: "Recebe as tuas compras sem complicações." },
+  { icon: ShieldCheck, title: "Compra com confiança", detail: "Uma experiência pensada para te dar tranquilidade." },
+  { icon: Headphones, title: "Estamos aqui", detail: "Apoio ao cliente sempre que precisares." },
+];
+
+export default function HomePage() {
+  return (
+    <main className="mx-auto min-h-screen max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-12">
+      <header className="flex h-20 items-center justify-between">
+        <a href="/" className="flex items-center gap-2.5" aria-label="K-Commerce início">
+          <span className="grid size-9 place-items-center rounded-xl bg-blue-500 text-sm font-black shadow-[0_0_28px_rgba(57,120,255,.45)]">K</span>
+          <span className="text-lg font-semibold tracking-tight">K<span className="text-blue-400">-</span>Commerce</span>
+        </a>
+        <nav className="hidden items-center gap-8 text-sm text-slate-400 md:flex">
+          <a className="transition hover:text-white" href="#destaques">Destaques</a>
+          <a className="transition hover:text-white" href="#vantagens">Porquê K-Commerce</a>
+          <a className="transition hover:text-white" href="#sobre">Sobre nós</a>
+        </nav>
+        <a href="#catalogo" className="rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2.5 text-sm font-medium text-blue-200 transition hover:bg-blue-500/20">
+          Explorar loja <ArrowUpRight className="ml-1 inline size-4" />
+        </a>
+      </header>
+
+      <section className="relative grid min-h-[610px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+        <div className="relative z-10 max-w-2xl">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/[0.07] px-3.5 py-2 text-xs font-medium tracking-wide text-blue-200">
+            <Sparkles className="size-3.5" /> UMA NOVA EXPERIÊNCIA DE COMPRA
+          </div>
+          <h1 className="text-5xl leading-[1.04] font-semibold tracking-[-.055em] sm:text-6xl lg:text-7xl">
+            Descobre algo <span className="bg-gradient-to-r from-blue-300 via-blue-500 to-cyan-300 bg-clip-text text-transparent">extraordinário.</span>
+          </h1>
+          <p className="mt-7 max-w-lg text-base leading-7 text-slate-400 sm:text-lg">
+            Os produtos que procuras, numa experiência simples, moderna e feita para acompanhar o teu ritmo.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#catalogo" className="rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold shadow-[0_8px_35px_rgba(37,99,235,.35)] transition hover:-translate-y-0.5 hover:bg-blue-500">
+              Explorar produtos <ArrowRight className="ml-2 inline size-4" />
+            </a>
+            <a href="#sobre" className="rounded-full border border-white/10 px-6 py-3.5 text-sm font-medium text-slate-300 transition hover:border-white/25 hover:text-white">
+              Conhecer a loja
+            </a>
+          </div>
+          <div className="mt-14 flex items-center gap-4 text-xs text-slate-500">
+            <span className="flex -space-x-2">
+              <span className="size-7 rounded-full border-2 border-[#080c16] bg-blue-500/70" />
+              <span className="size-7 rounded-full border-2 border-[#080c16] bg-cyan-400/60" />
+              <span className="size-7 rounded-full border-2 border-[#080c16] bg-indigo-400/70" />
+            </span>
+            Uma loja digital. Muitas possibilidades.
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[540px]">
+          <div className="absolute -inset-8 rounded-full bg-blue-600/15 blur-[90px]" />
+          <div className="glass relative overflow-hidden rounded-[2rem] p-5 sm:p-7">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium tracking-[.18em] text-slate-400">K / SELECÇÃO</span>
+              <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[10px] font-semibold tracking-wider text-emerald-300">CURADORIA K</span>
+            </div>
+            <div className="relative my-6 grid aspect-[1.18] place-items-center overflow-hidden rounded-2xl border border-white/[0.07] bg-[radial-gradient(ellipse_at_50%_45%,rgba(51,112,255,.28),transparent_55%),linear-gradient(145deg,#111a2c,#0b1020)]">
+              <div className="absolute size-56 rounded-full border border-blue-300/10 shadow-[0_0_90px_rgba(44,105,255,.2)] sm:size-64" />
+              <div className="absolute size-40 rounded-full border border-blue-300/15 sm:size-48" />
+              <div className="relative grid size-32 rotate-[-12deg] place-items-center rounded-[2rem] border border-white/20 bg-gradient-to-br from-white/20 to-blue-500/10 shadow-[0_25px_80px_rgba(0,0,0,.5)] backdrop-blur-xl sm:size-40">
+                <span className="text-7xl font-black tracking-[-.1em] text-white/90 sm:text-8xl">K</span>
+              </div>
+              <span className="absolute bottom-5 left-5 text-[10px] tracking-[.22em] text-blue-200/60">DESIGN / TECHNOLOGY / LIFESTYLE</span>
+            </div>
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <p className="text-lg font-semibold">O teu próximo favorito.</p>
+                <p className="mt-1 text-sm text-slate-500">Uma selecção à tua espera.</p>
+              </div>
+              <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-blue-300"><ArrowUpRight className="size-5" /></span>
+            </div>
+          </div>
+          <div className="glass absolute -right-3 top-16 rounded-2xl px-4 py-3 sm:-right-8">
+            <p className="text-[10px] tracking-widest text-slate-500">EXPERIÊNCIA</p>
+            <p className="mt-1 text-sm font-semibold text-blue-200">Sem limites.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="vantagens" className="grid gap-3 border-t border-white/[0.07] py-10 md:grid-cols-3">
+        {highlights.map(({ icon: Icon, title, detail }) => (
+          <article key={title} className="glass rounded-2xl p-5">
+            <span className="mb-4 grid size-10 place-items-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-blue-300"><Icon className="size-5" /></span>
+            <h2 className="font-semibold">{title}</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-400">{detail}</p>
+          </article>
+        ))}
+      </section>
+
+      <section id="catalogo" className="glass rounded-[2rem] p-7 text-center sm:p-12">
+        <p className="text-xs font-semibold tracking-[.22em] text-blue-300">EM PREPARAÇÃO</p>
+        <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">O catálogo está a ganhar forma.</h2>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-400">Estamos a preparar uma selecção de produtos para dar início à experiência K-Commerce. Volta em breve.</p>
+      </section>
+
+      <footer id="sobre" className="flex flex-col gap-3 py-9 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <span>© {new Date().getFullYear()} K-Commerce. Todos os direitos reservados.</span>
+        <span>Feito para uma nova forma de comprar.</span>
+      </footer>
+    </main>
+  );
+}
