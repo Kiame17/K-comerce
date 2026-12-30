@@ -14,7 +14,7 @@ const orderSchema = z.object({
   deliveryAddress: z.string().trim().min(8).max(1000),
   notes: z.string().trim().max(1000).optional().default(""),
   items: z.array(z.object({
-    productId: z.string().regex(/^\\d+$/),
+    productId: z.string().regex(/^\d+$/),
     quantity: z.number().int().min(1).max(99),
   })).min(1).max(50),
 });
