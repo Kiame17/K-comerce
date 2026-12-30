@@ -1,4 +1,6 @@
 import { ArrowRight, ArrowUpRight, Headphones, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { demoProducts } from "@/features/products/data";
+import { formatAoa } from "@/lib/format";
 
 const highlights = [
   { icon: Truck, title: "Entrega conveniente", detail: "Recebe as tuas compras sem complicações." },
@@ -15,8 +17,8 @@ export default function HomePage() {
           <span className="text-lg font-semibold tracking-tight">K<span className="text-blue-400">-</span>Commerce</span>
         </a>
         <nav className="hidden items-center gap-8 text-sm text-slate-400 md:flex">
-          <a className="transition hover:text-white" href="#destaques">Destaques</a>
-          <a className="transition hover:text-white" href="#vantagens">Porquê K-Commerce</a>
+          <a className="transition hover:text-white" href="#catalogo">Produtos</a>
+          <a className="transition hover:text-white" href="#vantagens">Vantagens</a>
           <a className="transition hover:text-white" href="#sobre">Sobre nós</a>
         </nav>
         <a href="#catalogo" className="rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2.5 text-sm font-medium text-blue-200 transition hover:bg-blue-500/20">
@@ -24,7 +26,7 @@ export default function HomePage() {
         </a>
       </header>
 
-      <section className="relative grid min-h-[610px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+      <section className="relative grid min-h-[590px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
         <div className="relative z-10 max-w-2xl">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/[0.07] px-3.5 py-2 text-xs font-medium tracking-wide text-blue-200">
             <Sparkles className="size-3.5" /> UMA NOVA EXPERIÊNCIA DE COMPRA
@@ -43,14 +45,7 @@ export default function HomePage() {
               Conhecer a loja
             </a>
           </div>
-          <div className="mt-14 flex items-center gap-4 text-xs text-slate-500">
-            <span className="flex -space-x-2">
-              <span className="size-7 rounded-full border-2 border-[#080c16] bg-blue-500/70" />
-              <span className="size-7 rounded-full border-2 border-[#080c16] bg-cyan-400/60" />
-              <span className="size-7 rounded-full border-2 border-[#080c16] bg-indigo-400/70" />
-            </span>
-            Uma loja digital. Muitas possibilidades.
-          </div>
+          <p className="mt-14 text-xs tracking-wide text-slate-500">UMA LOJA DIGITAL. MUITAS POSSIBILIDADES.</p>
         </div>
 
         <div className="relative mx-auto w-full max-w-[540px]">
@@ -77,10 +72,44 @@ export default function HomePage() {
             </div>
           </div>
           <div className="glass absolute -right-3 top-16 rounded-2xl px-4 py-3 sm:-right-8">
-            <p className="text-[10px] tracking-widest text-slate-500">EXPERIÊNCIA</p>
-            <p className="mt-1 text-sm font-semibold text-blue-200">Sem limites.</p>
+            <p className="text-[10px] tracking-widest text-slate-500">MOEDA</p>
+            <p className="mt-1 text-sm font-semibold text-blue-200">AOA · Kwanza</p>
           </div>
         </div>
+      </section>
+
+      <section id="catalogo" className="py-12">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold tracking-[.22em] text-blue-300">ESCOLHAS K</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight">Produtos em destaque</h2>
+            <p className="mt-2 text-sm text-slate-400">Uma primeira selecção para conheceres a loja.</p>
+          </div>
+          <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-400">Preços em Kz (AOA)</span>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {demoProducts.map((product) => (
+            <article key={product.id} className="glass group overflow-hidden rounded-2xl">
+              <div className={`relative grid aspect-[1.15] place-items-center overflow-hidden bg-gradient-to-br ${product.visual}`}>
+                <div className="absolute size-36 rounded-full border border-white/10 transition duration-500 group-hover:scale-110" />
+                <div className="relative grid size-24 place-items-center rounded-[1.7rem] border border-white/20 bg-white/[0.08] text-3xl font-bold text-white/80 shadow-2xl backdrop-blur-xl transition duration-500 group-hover:-translate-y-1">
+                  {product.name.slice(0, 1)}
+                </div>
+                {product.badge && <span className="absolute left-3 top-3 rounded-full border border-blue-300/20 bg-slate-950/60 px-2.5 py-1 text-[9px] font-semibold tracking-wider text-blue-200">{product.badge}</span>}
+              </div>
+              <div className="p-4">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-blue-300/80">{product.category}</p>
+                <h3 className="mt-2 font-semibold">{product.name}</h3>
+                <p className="mt-1 min-h-10 text-xs leading-5 text-slate-400">{product.description}</p>
+                <div className="mt-4 flex flex-wrap items-baseline gap-2">
+                  <span className="text-lg font-semibold">{formatAoa(product.priceAoa)}</span>
+                  {product.previousPriceAoa && <span className="text-xs text-slate-500 line-through">{formatAoa(product.previousPriceAoa)}</span>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="mt-5 text-center text-xs text-slate-500">Produtos e preços ilustrativos. Ainda não estão disponíveis para compra.</p>
       </section>
 
       <section id="vantagens" className="grid gap-3 border-t border-white/[0.07] py-10 md:grid-cols-3">
@@ -93,15 +122,15 @@ export default function HomePage() {
         ))}
       </section>
 
-      <section id="catalogo" className="glass rounded-[2rem] p-7 text-center sm:p-12">
-        <p className="text-xs font-semibold tracking-[.22em] text-blue-300">EM PREPARAÇÃO</p>
-        <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">O catálogo está a ganhar forma.</h2>
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-400">Estamos a preparar uma selecção de produtos para dar início à experiência K-Commerce. Volta em breve.</p>
+      <section id="sobre" className="glass rounded-[2rem] p-7 text-center sm:p-12">
+        <p className="text-xs font-semibold tracking-[.22em] text-blue-300">K-COMMERCE</p>
+        <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Uma nova forma de comprar.</h2>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-400">Estamos a construir uma experiência de comércio online moderna, com foco na simplicidade, confiança e conveniência.</p>
       </section>
 
-      <footer id="sobre" className="flex flex-col gap-3 py-9 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="flex flex-col gap-3 py-9 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
         <span>© {new Date().getFullYear()} K-Commerce. Todos os direitos reservados.</span>
-        <span>Feito para uma nova forma de comprar.</span>
+        <span>Feito para uma nova forma de comprar · AOA</span>
       </footer>
     </main>
   );
