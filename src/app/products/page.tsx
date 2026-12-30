@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
+import { CartLink } from "@/features/cart/cart-link";
 import { formatAoa } from "@/lib/format";
 import { getProductCategories, getProductListing } from "@/features/products/queries";
 
@@ -19,7 +20,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
   const pageHref = (value: number) => { const next = new URLSearchParams(query); next.set("page", String(value)); return `/products?${next.toString()}`; };
 
   return <main className="mx-auto min-h-screen max-w-[1440px] px-5 pb-16 sm:px-8 lg:px-12">
-    <header className="flex h-20 items-center justify-between border-b border-white/[0.06]"><Link href="/" className="flex items-center gap-2.5"><span className="grid size-9 place-items-center rounded-xl bg-blue-500 font-black">K</span><span className="text-lg font-semibold">K<span className="text-blue-400">-</span>Commerce</span></Link><Link href="/" className="text-sm text-slate-400 hover:text-white">Voltar ao início</Link></header>
+    <header className="flex h-20 items-center justify-between border-b border-white/[0.06]"><Link href="/" className="flex items-center gap-2.5"><span className="grid size-9 place-items-center rounded-xl bg-blue-500 font-black">K</span><span className="text-lg font-semibold">K<span className="text-blue-400">-</span>Commerce</span></Link><CartLink/></header>
     <section className="py-12"><p className="text-xs font-semibold tracking-[.22em] text-blue-300">CATÁLOGO K</p><h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Explora os produtos.</h1><p className="mt-3 text-sm text-slate-400">Encontra o que procuras na nossa selecção.</p></section>
     <form action="/products" className="glass mb-8 grid gap-3 rounded-2xl p-4 md:grid-cols-[1fr_200px_190px_auto]">
       <label className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-4"><Search className="size-4 shrink-0 text-slate-500"/><input name="q" defaultValue={params.q} placeholder="Pesquisar produtos..." className="h-11 w-full bg-transparent text-sm outline-none placeholder:text-slate-500"/></label>
