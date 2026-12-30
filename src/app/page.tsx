@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, Headphones, ShieldCheck, Sparkles, Truck } from "lucide-react";
-import { demoProducts } from "@/features/products/data";
+import { getStoreProducts } from "@/features/products/queries";
 import { formatAoa } from "@/lib/format";
 
 const highlights = [
@@ -8,7 +8,8 @@ const highlights = [
   { icon: Headphones, title: "Estamos aqui", detail: "Apoio ao cliente sempre que precisares." },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const demoProducts = await getStoreProducts();
   return (
     <main className="mx-auto min-h-screen max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-12">
       <header className="flex h-20 items-center justify-between">
