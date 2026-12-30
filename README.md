@@ -68,7 +68,7 @@ O seed é idempotente: pode ser executado novamente sem duplicar categorias, slu
 
 ## Carrinho de compras
 
-O carrinho é gerido por React Context e persistido no `localStorage` do navegador. Permite adicionar produtos, ajustar quantidades até ao stock indicado, remover artigos e consultar o subtotal em AOA. O checkout permanece desactivado nesta fase. Antes de aceitar encomendas reais, o servidor deverá validar novamente preços e disponibilidade de stock; os valores guardados no navegador nunca devem ser considerados fonte de verdade para uma compra.
+O carrinho é gerido por React Context e persistido no `localStorage` do navegador. Permite adicionar produtos, ajustar quantidades até ao stock indicado, remover artigos e consultar o subtotal em AOA. O checkout recolhe nome, e-mail, telefone, endereço e observações. A API valida os dados com Zod, consulta os preços e o stock actuais no PostgreSQL, bloqueia os produtos durante a operação e regista a encomenda e as respectivas linhas numa transacção. O pagamento inicial está definido como pagamento na entrega (sem cobrança online); a taxa de entrega ainda não está configurada e o total registado corresponde ao subtotal dos produtos. O checkout exige PostgreSQL configurado e produtos semeados: o catálogo de demonstração em memória não pode originar encomendas. Os dados do carrinho no navegador são apenas identificadores e quantidades; preços e stock são sempre obtidos no servidor.
 
 ## Moeda
 
