@@ -39,14 +39,20 @@ Loja online full-stack com Next.js, TypeScript e PostgreSQL.
 
 4. Preenche `DATABASE_URL` com os dados da tua instância PostgreSQL.
 
-5. Gera e aplica as migrações:
+5. Gera as migrações a partir do schema e aplica-as:
 
    ```bash
    npm run db:generate
    npm run db:migrate
    ```
 
-6. Inicia o ambiente de desenvolvimento:
+6. Insere as categorias e produtos de demonstração:
+
+   ```bash
+   npm run db:seed
+   ```
+
+7. Inicia o ambiente de desenvolvimento:
 
    ```bash
    npm run dev
@@ -54,13 +60,19 @@ Loja online full-stack com Next.js, TypeScript e PostgreSQL.
 
 Abre http://localhost:3000.
 
+## Catálogo
+
+A página inicial consulta os produtos activos no PostgreSQL quando `DATABASE_URL` está configurada. Sem essa variável, apresenta os mesmos produtos fictícios locais para permitir a visualização da interface antes de configurar a base de dados.
+
+O seed é idempotente: pode ser executado novamente sem duplicar categorias, slugs ou SKUs existentes. Para actualizar os dados de demonstração, altera o ficheiro `src/db/seed.ts` e actualiza os registos manualmente.
+
 ## Moeda
 
 A moeda principal é o **AOA (Kwanza angolano)**. Os valores monetários são armazenados em números inteiros (Kz), evitando erros de arredondamento de ponto flutuante.
 
 ## Estado do projecto
 
-O catálogo inicial usa produtos fictícios. Pagamentos reais, autenticação, gestão de encomendas e integração logística serão implementados antes de disponibilizar a loja comercialmente.
+O catálogo inicial usa produtos fictícios. Pagamentos reais, autenticação, gestão de encomendas e integração logística serão implementados e testados antes de disponibilizar a loja comercialmente.
 
 ## Identidade visual
 
