@@ -24,9 +24,7 @@ export default async function HomePage() {
           <a className="transition hover:text-white" href="#vantagens">Vantagens</a>
           <a className="transition hover:text-white" href="#sobre">Sobre nós</a>
         </nav>
-        <a href="/products" className="rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-2.5 text-sm font-medium text-blue-200 transition hover:bg-blue-500/20">
-          Explorar loja <ArrowUpRight className="ml-1 inline size-4" />
-        </a>
+        <CartLink/>
       </header>
 
       <section className="relative grid min-h-[590px] items-center gap-12 py-16 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
