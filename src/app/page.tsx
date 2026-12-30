@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Headphones, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { getStoreProducts } from "@/features/products/queries";
 import { formatAoa } from "@/lib/format";
+import { CartLink } from "@/features/cart/cart-link";
 
 const highlights = [
   { icon: Truck, title: "Entrega conveniente", detail: "Recebe as tuas compras sem complicações." },
