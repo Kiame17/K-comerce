@@ -81,3 +81,18 @@ O catálogo inicial usa produtos fictícios. Pagamentos reais, autenticação, g
 ## Identidade visual
 
 Dark Liquid Glass com superfícies translúcidas, fundos escuros e azul eléctrico como cor de destaque.
+
+
+## Administração
+
+O painel administrativo está disponível em `/admin`. A autenticação é feita no servidor com uma palavra-passe armazenada como hash scrypt e uma sessão assinada em cookie `httpOnly`, com validade de oito horas. Configura `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` e `AUTH_SECRET` no teu `.env.local`; nunca coloques credenciais reais no repositório.
+
+Para gerar um hash scrypt, executa no terminal (substitui `YOUR_PASSWORD` por uma palavra-passe forte):
+
+```bash
+node -e "const c=require('node:crypto');const s=c.randomBytes(16).toString('hex');console.log(s+':'+c.scryptSync('YOUR_PASSWORD',s,64).toString('hex'))"
+```
+
+Copia o resultado para `ADMIN_PASSWORD_HASH`. Gera também um segredo aleatório com pelo menos 32 caracteres para `AUTH_SECRET` (por exemplo, `openssl rand -hex 32`). O painel apresenta indicadores e as 12 encomendas mais recentes, permitindo actualizar o estado de cada uma. A receita apresentada considera apenas encomendas marcadas como pagas.
+
+**Antes de produção:** adicionar limitação persistente de tentativas de login, auditoria das alterações, gestão completa de produtos, testes automatizados e revisão de segurança. O painel requer PostgreSQL configurado e não deve ser considerado pronto para produção sem esses controlos.
