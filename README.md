@@ -1,1 +1,67 @@
-# K-comerce
+# K-Commerce
+
+Loja online full-stack com Next.js, TypeScript e PostgreSQL.
+
+## Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- PostgreSQL + Drizzle ORM
+- Zod para validação
+- Lucide React para ícones
+
+## Requisitos
+
+- Node.js 20.9 ou superior
+- PostgreSQL 16 ou superior
+- npm
+
+## Configuração local
+
+1. Clona o repositório:
+
+   ```bash
+   git clone https://github.com/Kiame17/K-comerce.git
+   cd K-comerce
+   ```
+
+2. Instala as dependências:
+
+   ```bash
+   npm install
+   ```
+
+3. Cria o ficheiro de ambiente:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+4. Preenche `DATABASE_URL` com os dados da tua instância PostgreSQL.
+
+5. Gera e aplica as migrações:
+
+   ```bash
+   npm run db:generate
+   npm run db:migrate
+   ```
+
+6. Inicia o ambiente de desenvolvimento:
+
+   ```bash
+   npm run dev
+   ```
+
+Abre http://localhost:3000.
+
+## Moeda
+
+A moeda principal é o **AOA (Kwanza angolano)**. Os valores monetários são armazenados em números inteiros (Kz), evitando erros de arredondamento de ponto flutuante.
+
+## Estado do projecto
+
+O catálogo inicial usa produtos fictícios. Pagamentos reais, autenticação, gestão de encomendas e integração logística serão implementados antes de disponibilizar a loja comercialmente.
+
+## Identidade visual
+
+Dark Liquid Glass com superfícies translúcidas, fundos escuros e azul eléctrico como cor de destaque.
