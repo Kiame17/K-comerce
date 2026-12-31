@@ -1,6 +1,6 @@
 export type StoreProduct = {
   id: string; slug: string; name: string; category: string; categorySlug: string;
-  description: string; priceAoa: number; previousPriceAoa?: number; stock: number;
+  description: string; priceAoa: number; previousPriceAoa?: number; stock: number; imageUrl?: string | null;
   badge?: string; visual: string;
 };
 
