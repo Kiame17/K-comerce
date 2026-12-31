@@ -35,7 +35,8 @@ describe("admin authentication primitives", () => {
     assert.equal(verifyAdminSession(undefined), false);
     assert.equal(verifyAdminSession("not-a-session"), false);
     const token = createAdminSession("admin@example.test");
-    const tampered = token.slice(0, -1) + (token.endsWith("a") ? "b" : "a");
+    const [payload, signature] = token.split(".");
+    const tampered = `${payload}.${(signature[0] === "a" ? "b" : "a")}${signature.slice(1)}`;
     assert.equal(verifyAdminSession(tampered), false);
   });
 
