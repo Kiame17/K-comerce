@@ -1,6 +1,7 @@
 import { and, asc, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import type { Route } from "next";
 import { database } from "@/db";
 import { categories, products } from "@/db/schema";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
@@ -45,7 +46,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
     <div className="mb-4 flex items-center justify-between"><h2 className="text-lg font-semibold">Catálogo actual</h2><span className="text-xs text-slate-400">{total} produtos · página {page} de {totalPages}</span></div>
     <div className="grid gap-4">{productRows.map((product) => <ProductForm key={product.id} categories={categoryRows} product={product} />)}</div>
     {productRows.length === 0 && <p className="glass rounded-2xl p-8 text-center text-sm text-slate-400">Nenhum produto corresponde aos filtros.</p>}
-    {totalPages > 1 && <nav className="mt-6 flex items-center justify-center gap-3"><Link aria-disabled={page <= 1} className={`rounded-xl border border-white/10 px-4 py-2 text-sm ${page <= 1 ? "pointer-events-none opacity-40" : "hover:border-blue-400/40"}`} href={pageHref(page - 1)}>Anterior</Link><span className="text-xs text-slate-500">{page} / {totalPages}</span><Link aria-disabled={page >= totalPages} className={`rounded-xl border border-white/10 px-4 py-2 text-sm ${page >= totalPages ? "pointer-events-none opacity-40" : "hover:border-blue-400/40"}`} href={pageHref(page + 1)}>Seguinte</Link></nav>}
+    {totalPages > 1 && <nav className="mt-6 flex items-center justify-center gap-3"><Link aria-disabled={page <= 1} className={`rounded-xl border border-white/10 px-4 py-2 text-sm ${page <= 1 ? "pointer-events-none opacity-40" : "hover:border-blue-400/40"}`} href={pageHref(page - 1) as Route}>Anterior</Link><span className="text-xs text-slate-500">{page} / {totalPages}</span><Link aria-disabled={page >= totalPages} className={`rounded-xl border border-white/10 px-4 py-2 text-sm ${page >= totalPages ? "pointer-events-none opacity-40" : "hover:border-blue-400/40"}`} href={pageHref(page + 1) as Route}>Seguinte</Link></nav>}
     <p className="mt-6 text-xs text-slate-500">Os produtos desactivados permanecem na base de dados para preservar o histórico das encomendas.</p>
   </main>;
 }
