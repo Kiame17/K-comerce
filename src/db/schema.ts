@@ -3,6 +3,7 @@ import {
   integer,
   pgEnum,
   pgTable,
+  primaryKey,
   serial,
   text,
   timestamp,
@@ -88,3 +89,10 @@ export const orderItems = pgTable("order_items", {
   quantity: integer("quantity").notNull(),
   lineTotalAoa: integer("line_total_aoa").notNull(),
 });
+
+
+export const adminLoginAttempts = pgTable("admin_login_attempts", {
+  key: varchar("key", { length: 64 }).notNull(),
+  attempts: integer("attempts").default(0).notNull(),
+  windowStartedAt: timestamp("window_started_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [primaryKey({ columns: [table.key], name: "admin_login_attempts_pkey" })]);
