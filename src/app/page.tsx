@@ -15,12 +15,12 @@ export default async function HomePage() {
   return (
     <main className="mx-auto min-h-screen max-w-[1440px] px-5 pb-10 sm:px-8 lg:px-12">
       <header className="flex h-20 items-center justify-between">
-        <a href="/" className="flex items-center gap-2.5" aria-label="K-Commerce início">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="K-Commerce início">
           <span className="grid size-9 place-items-center rounded-xl bg-blue-500 text-sm font-black shadow-[0_0_28px_rgba(57,120,255,.45)]">K</span>
           <span className="text-lg font-semibold tracking-tight">K<span className="text-blue-400">-</span>Commerce</span>
-        </a>
+        </Link>
         <nav className="hidden items-center gap-8 text-sm text-slate-400 md:flex">
-          <a className="transition hover:text-white" href="/products">Produtos</a>
+          <Link className="transition hover:text-white" href="/products">Produtos</Link>
           <a className="transition hover:text-white" href="#vantagens">Vantagens</a>
           <a className="transition hover:text-white" href="#sobre">Sobre nós</a>
         </nav>
@@ -39,9 +39,9 @@ export default async function HomePage() {
             Os produtos que procuras, numa experiência simples, moderna e feita para acompanhar o teu ritmo.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a href="/products" className="rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold shadow-[0_8px_35px_rgba(37,99,235,.35)] transition hover:-translate-y-0.5 hover:bg-blue-500">
+            <Link href="/products" className="rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold shadow-[0_8px_35px_rgba(37,99,235,.35)] transition hover:-translate-y-0.5 hover:bg-blue-500">
               Explorar produtos <ArrowRight className="ml-2 inline size-4" />
-            </a>
+            </Link>
             <a href="#sobre" className="rounded-full border border-white/10 px-6 py-3.5 text-sm font-medium text-slate-300 transition hover:border-white/25 hover:text-white">
               Conhecer a loja
             </a>
