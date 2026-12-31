@@ -5,6 +5,7 @@ import { CartLink } from "@/features/cart/cart-link";
 import { formatAoa } from "@/lib/format";
 import { getProductCategories, getProductListing } from "@/features/products/queries";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Produtos | K-Commerce", description: "Explora o catálogo K-Commerce." };
 type SearchParams = Promise<{ q?: string; category?: string; sort?: string; page?: string }>;
 
