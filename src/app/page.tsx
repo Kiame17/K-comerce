@@ -91,7 +91,7 @@ export default async function HomePage() {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {demoProducts.map((product) => (
             <Link href={`/products/${product.slug}`} key={product.id} className="glass group overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-blue-400/30">
-              <div className={`relative grid aspect-[1.15] place-items-center overflow-hidden bg-gradient-to-br ${product.visual}`}>
+              <div className={`relative grid aspect-[1.15] place-items-center overflow-hidden bg-gradient-to-br ${product.visual}`} style={product.imageUrl ? { backgroundImage: `url("${product.imageUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
                 <div className="absolute size-36 rounded-full border border-white/10 transition duration-500 group-hover:scale-110" />
                 <div className="relative grid size-24 place-items-center rounded-[1.7rem] border border-white/20 bg-white/[0.08] text-3xl font-bold text-white/80 shadow-2xl backdrop-blur-xl transition duration-500 group-hover:-translate-y-1">
                   {product.name.slice(0, 1)}
