@@ -24,7 +24,7 @@ export default async function AdminPage() {
   return <main className="mx-auto min-h-screen max-w-7xl px-5 py-8 md:px-8">
     <header className="mb-9 flex flex-wrap items-center justify-between gap-4">
       <div><a href="/" className="text-xs font-semibold tracking-[.2em] text-blue-300">K-COMMERCE</a><h1 className="mt-2 text-3xl font-semibold">Painel de administração</h1><p className="mt-1 text-sm text-slate-400">Visão geral da operação da loja.</p></div>
-      <div className="flex gap-2"><a href="/admin/products" className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500">Gerir produtos</a><form action="/api/admin/logout" method="post"><button className="rounded-xl border border-white/10 px-4 py-2 text-sm hover:bg-white/5">Terminar sessão</button></form></div>
+      <div className="flex gap-2"><a href="/admin/products" className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500">Produtos</a><a href="/admin/categories" className="rounded-xl border border-white/10 px-4 py-2 text-sm hover:bg-white/5">Categorias</a><form action="/api/admin/logout" method="post"><button className="rounded-xl border border-white/10 px-4 py-2 text-sm hover:bg-white/5">Terminar sessão</button></form></div>
     </header>
     <section className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {[["Encomendas", Number(orderCount[0]?.count ?? 0)], ["Produtos", Number(productCount[0]?.count ?? 0)], ["Pendentes", Number(pendingCount[0]?.count ?? 0)], ["Receita recebida", formatAoa(Number(revenue[0]?.total ?? 0))]].map(([label, value]) => <article key={String(label)} className="glass rounded-2xl p-5"><p className="text-sm text-slate-400">{label}</p><p className="mt-3 text-2xl font-semibold">{value}</p></article>)}
