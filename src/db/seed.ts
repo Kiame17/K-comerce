@@ -1,4 +1,3 @@
-import { eq } from "drizzle-orm";
 import { database } from "./index";
 import { categories, products } from "./schema";
 
