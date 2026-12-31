@@ -40,7 +40,7 @@ export async function getProductListing(filters: ProductFilters = {}) {
     database.select({ count: sql<number>`count(*)` }).from(products).leftJoin(categories, eq(products.categoryId, categories.id)).where(where),
   ]);
   const total = Number(totals[0]?.count ?? 0);
-  return { products: rows.map((item, index) => ({ ...item, id: String(item.id), category: item.category ?? "Geral", categorySlug: item.categorySlug ?? "", ...(item.previousPriceAoa ? { previousPriceAoa: item.previousPriceAoa } : {}), ...(item.featured ? { badge: "DESTAQUE" } : {}), visual: productVisuals[index % productVisuals.length] })) as StoreProduct[], total, page, perPage, totalPages: Math.max(1, Math.ceil(total / perPage)) };
+  return { products: rows.map(({ previousPriceAoa, ...item }, index) => ({ ...item, id: String(item.id), category: item.category ?? "Geral", categorySlug: item.categorySlug ?? "", ...(previousPriceAoa !== null ? { previousPriceAoa } : {}), ...(item.featured ? { badge: "DESTAQUE" } : {}), visual: productVisuals[index % productVisuals.length] })), total, page, perPage, totalPages: Math.max(1, Math.ceil(total / perPage)) };
 }
 
 export async function getProductBySlug(slug: string): Promise<StoreProduct | null> {
@@ -49,5 +49,6 @@ export async function getProductBySlug(slug: string): Promise<StoreProduct | nul
   const rows = await database.select({ id: products.id, slug: products.slug, name: products.name, category: categories.name, categorySlug: categories.slug, description: products.description, priceAoa: products.priceAoa, previousPriceAoa: products.compareAtPriceAoa, stock: products.stock, imageUrl: products.imageUrl, featured: products.featured }).from(products).leftJoin(categories, eq(products.categoryId, categories.id)).where(and(eq(products.slug, slug), eq(products.active, true))).limit(1);
   const item = rows[0];
   if (!item) return null;
-  return { ...item, id: String(item.id), category: item.category ?? "Geral", categorySlug: item.categorySlug ?? "", ...(item.previousPriceAoa ? { previousPriceAoa: item.previousPriceAoa } : {}), ...(item.featured ? { badge: "DESTAQUE" } : {}), visual: productVisuals[0] };
+  const { previousPriceAoa, ...product } = item;
+  return { ...product, id: String(item.id), category: item.category ?? "Geral", categorySlug: item.categorySlug ?? "", ...(previousPriceAoa !== null ? { previousPriceAoa } : {}), ...(item.featured ? { badge: "DESTAQUE" } : {}), visual: productVisuals[0] };
 }
