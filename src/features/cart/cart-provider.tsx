@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, startTransition, type ReactNode } from "react";
 
 export type CartProduct = {
   id: string;
@@ -37,12 +37,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (stored) {
         const parsed: unknown = JSON.parse(stored);
         if (Array.isArray(parsed)) {
-          setItems(parsed.filter((item): item is CartItem =>
+          startTransition(() => setItems(parsed.filter((item): item is CartItem =>
             item && typeof item.id === "string" && typeof item.slug === "string" &&
             typeof item.name === "string" && Number.isSafeInteger(item.priceAoa) &&
             Number.isSafeInteger(item.stock) && Number.isSafeInteger(item.quantity) &&
             item.quantity > 0 && item.quantity <= item.stock && typeof item.visual === "string"
-          ));
+          )));
         }
       }
     } catch {
