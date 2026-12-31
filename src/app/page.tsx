@@ -4,6 +4,8 @@ import { getStoreProducts } from "@/features/products/queries";
 import { formatAoa } from "@/lib/format";
 import { CartLink } from "@/features/cart/cart-link";
 
+export const dynamic = "force-dynamic";
+
 const highlights = [
   { icon: Truck, title: "Entrega conveniente", detail: "Recebe as tuas compras sem complicações." },
   { icon: ShieldCheck, title: "Compra com confiança", detail: "Uma experiência pensada para te dar tranquilidade." },
