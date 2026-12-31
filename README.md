@@ -101,3 +101,12 @@ Copia o resultado para `ADMIN_PASSWORD_HASH`. Gera também um segredo aleatório
 ### Gestão de produtos
 
 A área `/admin/products` permite criar e editar produtos, gerir SKU e slug, categoria, descrição, preço actual e anterior em AOA, stock, URL da imagem, destaque e visibilidade. A desactivação é lógica: o registo permanece na base de dados para preservar as referências históricas das encomendas. As imagens configuradas são apresentadas no catálogo e na página de detalhe quando o produto tem uma URL válida.
+
+
+### Categorias e pesquisa administrativa
+
+O painel `/admin/categories` permite criar, editar e eliminar categorias. Uma categoria associada a produtos não pode ser eliminada até que esses produtos sejam reatribuídos. A gestão de produtos inclui pesquisa por nome, SKU ou slug, filtro por estado e paginação de 10 registos.
+
+### Integração contínua
+
+O workflow do GitHub Actions executa ESLint, TypeScript e build de produção em cada push para `main` e em pull requests. A execução depende da disponibilidade das Actions e deve ser confirmada no separador Actions do GitHub.
