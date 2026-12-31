@@ -96,3 +96,8 @@ node -e "const c=require('node:crypto');const s=c.randomBytes(16).toString('hex'
 Copia o resultado para `ADMIN_PASSWORD_HASH`. Gera também um segredo aleatório com pelo menos 32 caracteres para `AUTH_SECRET` (por exemplo, `openssl rand -hex 32`). O painel apresenta indicadores e as 12 encomendas mais recentes, permitindo actualizar o estado de cada uma. A receita apresentada considera apenas encomendas marcadas como pagas.
 
 **Antes de produção:** adicionar limitação persistente de tentativas de login, auditoria das alterações, gestão completa de produtos, testes automatizados e revisão de segurança. O painel requer PostgreSQL configurado e não deve ser considerado pronto para produção sem esses controlos.
+
+
+### Gestão de produtos
+
+A área `/admin/products` permite criar e editar produtos, gerir SKU e slug, categoria, descrição, preço actual e anterior em AOA, stock, URL da imagem, destaque e visibilidade. A desactivação é lógica: o registo permanece na base de dados para preservar as referências históricas das encomendas. As imagens configuradas são apresentadas no catálogo e na página de detalhe quando o produto tem uma URL válida.
