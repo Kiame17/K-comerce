@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { database } from "@/db";
@@ -16,7 +16,7 @@ function checkOrigin(request: Request) {
   return !origin || origin === new URL(request.url).origin;
 }
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
     await requireAdmin();
     const rows = await database.select().from(categories).orderBy(asc(categories.name));
