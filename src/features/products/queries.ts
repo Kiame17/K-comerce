@@ -36,7 +36,7 @@ export async function getProductListing(filters: ProductFilters = {}) {
   const where = and(...conditions);
   const ordering = sort === "price-asc" ? [asc(products.priceAoa)] : sort === "price-desc" ? [desc(products.priceAoa)] : sort === "name" ? [asc(products.name)] : [desc(products.featured), asc(products.name)];
   const [rows, totals] = await Promise.all([
-    database.select({ id: products.id, slug: products.slug, name: products.name, category: categories.name, categorySlug: categories.slug, description: products.description, priceAoa: products.priceAoa, previousPriceAoa: products.compareAtPriceAoa, stock: products.stock, featured: products.featured }).from(products).leftJoin(categories, eq(products.categoryId, categories.id)).where(where).orderBy(...ordering).limit(perPage).offset((page - 1) * perPage),
+    database.select({ id: products.id, slug: products.slug, name: products.name, category: categories.name, categorySlug: categories.slug, description: products.description, priceAoa: products.priceAoa, previousPriceAoa: products.compareAtPriceAoa, stock: products.stock, imageUrl: products.imageUrl, featured: products.featured }).from(products).leftJoin(categories, eq(products.categoryId, categories.id)).where(where).orderBy(...ordering).limit(perPage).offset((page - 1) * perPage),
     database.select({ count: sql<number>`count(*)` }).from(products).leftJoin(categories, eq(products.categoryId, categories.id)).where(where),
   ]);
   const total = Number(totals[0]?.count ?? 0);
@@ -46,7 +46,7 @@ export async function getProductListing(filters: ProductFilters = {}) {
 export async function getProductBySlug(slug: string): Promise<StoreProduct | null> {
   if (!process.env.DATABASE_URL) return demoProducts.find((item) => item.slug === slug) ?? null;
   const [{ database }, { products, categories }] = await Promise.all([import("@/db"), import("@/db/schema")]);
-  const rows = await database.select({ id: products.id, slug: products.slug, name: products.name, category: categories.name, categorySlug: categories.slug, description: products.description, priceAoa: products.priceAoa, previousPriceAoa: products.compareAtPriceAoa, stock: products.stock, featured: products.featured }).from(products).leftJoin(categories, eq(products.categoryId, categories.id)).where(and(eq(products.slug, slug), eq(products.active, true))).limit(1);
+  const rows = await database.select({ id: products.id, slug: products.slug, name: products.name, category: categories.name, categorySlug: categories.slug, description: products.description, priceAoa: products.priceAoa, previousPriceAoa: products.compareAtPriceAoa, stock: products.stock, imageUrl: products.imageUrl, featured: products.featured }).from(products).leftJoin(categories, eq(products.categoryId, categories.id)).where(and(eq(products.slug, slug), eq(products.active, true))).limit(1);
   const item = rows[0];
   if (!item) return null;
   return { ...item, id: String(item.id), category: item.category ?? "Geral", categorySlug: item.categorySlug ?? "", ...(item.previousPriceAoa ? { previousPriceAoa: item.previousPriceAoa } : {}), ...(item.featured ? { badge: "DESTAQUE" } : {}), visual: productVisuals[0] };
