@@ -10,12 +10,12 @@ export const runtime = "nodejs";
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 
-function attemptKey(request: Request, email: string) {
+function attemptKey(request: Request) {
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   const address = forwarded || request.headers.get("x-real-ip") || "unknown";
   const secret = process.env.AUTH_SECRET;
   if (!secret || secret.length < 32) throw new Error("AUTH_SECRET is not configured.");
-  return createHmac("sha256", secret).update(`${address.toLowerCase()}:${email}`).digest("hex");
+  return createHmac("sha256", secret).update(address.toLowerCase()).digest("hex");
 }
 
 export async function POST(request: Request) {
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "E-mail ou palavra-passe incorrectos." }, { status: 401 });
     }
 
-    const key = attemptKey(request, email);
+    const key = attemptKey(request);
     const windowStart = new Date(Date.now() - WINDOW_MS);
     const [attempt] = await database.insert(adminLoginAttempts).values({ key, attempts: 1, windowStartedAt: new Date() })
       .onConflictDoUpdate({
