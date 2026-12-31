@@ -110,3 +110,8 @@ O painel `/admin/categories` permite criar, editar e eliminar categorias. Uma ca
 ### Integração contínua
 
 O workflow do GitHub Actions executa ESLint, TypeScript e build de produção em cada push para `main` e em pull requests. A execução depende da disponibilidade das Actions e deve ser confirmada no separador Actions do GitHub.
+
+
+### Actualização do esquema da base de dados
+
+O controlo persistente de tentativas de login do administrador utiliza a tabela `admin_login_attempts`. Depois de actualizar o código, aplica o esquema ao PostgreSQL configurado em `DATABASE_URL` com `npm run db:push`. Este comando sincroniza o esquema Drizzle com a base de dados; executa-o apenas depois de confirmares que `DATABASE_URL` aponta para a instância correcta. A migração SQL correspondente está em `drizzle/0002_admin_login_attempts.sql`.
